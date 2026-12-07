@@ -1,5 +1,6 @@
 using DG.Tweening;
 using UnityEngine;
+using UnityEngine.Serialization;
 using UnityEngine.UI;
 
 /// <summary>
@@ -7,7 +8,8 @@ using UnityEngine.UI;
 /// </summary>
 public class PlayerHealthUIHandler : MonoBehaviour
 {
-    [SerializeField] private Image healthBarImage;
+    [FormerlySerializedAs("healthBarImage")]
+    [SerializeField] private Image healthBarImageUI;
 
     private void OnEnable()
     {
@@ -26,7 +28,7 @@ public class PlayerHealthUIHandler : MonoBehaviour
         switch (newState)
         {
             case RunState.Intro:
-                healthBarImage.DOFade(1, 1f).From(0).SetDelay(1f);
+                healthBarImageUI.DOFade(1, 1f).From(0).SetDelay(1f);
                 break;
         }
     }
@@ -36,6 +38,6 @@ public class PlayerHealthUIHandler : MonoBehaviour
         var fillPercentage = (float)updatedHealth / AppSOHolder.Instance.RunConfig.StartintPlayerHealth;
         fillPercentage = Mathf.Clamp01(fillPercentage); // Don't go beyond [0,1]
 
-        healthBarImage.fillAmount = fillPercentage;
+        healthBarImageUI.fillAmount = fillPercentage;
     }
 }

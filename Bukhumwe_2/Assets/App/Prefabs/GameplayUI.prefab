@@ -388,4 +388,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 509ee0ac9072efa4c87b0f53602489ab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  healthBarImage: {fileID: 3173896984766751575}
+  healthBarImageUI: {fileID: 3173896984766751575}
