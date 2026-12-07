@@ -7,7 +7,7 @@ AnimationClip:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: FlameAnimation
-  serializedVersion: 7
+  serializedVersion: 8
   m_Legacy: 0
   m_Compressed: 0
   m_UseHighQualityCurve: 1
@@ -169,6 +169,7 @@ AnimationClip:
       isPPtrCurve: 1
       isIntCurve: 0
       isSerializeReferenceCurve: 0
+      metaData: 0
     pptrCurveMapping:
     - {fileID: 7367108294210529904, guid: f6a8d5f43abce904d8c25ecb142c1a32, type: 3}
     - {fileID: -3552091050627298194, guid: f6a8d5f43abce904d8c25ecb142c1a32, type: 3}
