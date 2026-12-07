@@ -1,7 +1,7 @@
 using Cysharp.Threading.Tasks;
 using Salo.Infrastructure;
+using System;
 using UnityEngine;
-using UnityEngine.ResourceManagement.AsyncOperations;
 
 /// <summary>
 /// Part of the TitleSceneManager prefab, this
@@ -11,31 +11,22 @@ public class TitleResourceLoader : SceneResourceLoaderBase
 {
     [SerializeField] private TitleEnemyHandler titleEnemyHandler; // to assign loaded enemy
 
-    private AsyncOperationHandle<Enemy> loadedHandle; // needed for unload
-
     public async override UniTask LoadAsync()
     {
-        var enemyPrefabReference = AppSOHolder.Instance.RunConfig.EnemyPrefabReference;
-        var handle = enemyPrefabReference.LoadAssetAsync();
-        await handle.Task.AsUniTask();
+        var enemyPrefab = await AppSOHolder.Instance.RunConfig.EnemyPrefabReference.LoadComponentAsync<Enemy>();
 
-        if (handle.Status != AsyncOperationStatus.Succeeded)
-        {
-            Debug.LogError("[TitleResourceLoader] Error loading Enemy prefab");
-            return;
-        }
+        // The player starts a run by hitting this enemy, so fail the scene load
+        if (null == enemyPrefab) throw new InvalidOperationException("[TitleResourceLoader] Error loading Enemy prefab");
 
-        // Loaded successfully
-
-        loadedHandle = handle;
-        titleEnemyHandler.SetLoadedEnemyPrefab(handle.Result);
+        titleEnemyHandler.SetLoadedEnemyPrefab(enemyPrefab);
     }
 
     public override UniTask UnloadAsync()
     {
-        AppSOHolder.Instance.RunConfig.EnemyPrefabReference.ReleaseInstance(loadedHandle);
+        // Releases a failed load too, so the reference can load again. Invalid if it never loaded
+        var enemyPrefabReference = AppSOHolder.Instance.RunConfig.EnemyPrefabReference;
+        if (enemyPrefabReference.IsValid()) enemyPrefabReference.ReleaseAsset();
 
-        AppSOHolder.Instance.RunRuntimeData.LoadedEnemyPrefab = null;
         return UniTask.CompletedTask;
     }
 }
