@@ -13,7 +13,7 @@ public class TitleResourceLoader : SceneResourceLoaderBase
 
     private AsyncOperationHandle<Enemy> loadedHandle; // needed for unload
 
-    public async override UniTask Load()
+    public async override UniTask LoadAsync()
     {
         var enemyPrefabReference = AppSOHolder.Instance.RunConfig.EnemyPrefabReference;
         var handle = enemyPrefabReference.LoadAssetAsync();
@@ -31,7 +31,7 @@ public class TitleResourceLoader : SceneResourceLoaderBase
         titleEnemyHandler.SetLoadedEnemyPrefab(handle.Result);
     }
 
-    public override UniTask Unload()
+    public override UniTask UnloadAsync()
     {
         AppSOHolder.Instance.RunConfig.EnemyPrefabReference.ReleaseInstance(loadedHandle);
 

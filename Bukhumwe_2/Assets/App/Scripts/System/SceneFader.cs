@@ -22,7 +22,7 @@ public class SceneFader : SceneFaderBase
         SceneLoadEvents.OnSceneReady -= handleSceneReady;
     }
 
-    public async override UniTask FadeOut()
+    public async override UniTask FadeOutAsync()
     {
         // NOTE: Scripting define symbol UNITASK_DOTWEEN_SUPPORT
         // is required for tweens to be UniTask awaitable.

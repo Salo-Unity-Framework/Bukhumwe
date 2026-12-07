@@ -9,7 +9,7 @@ public class Enemy : MonoBehaviour
     [Header("References")]
 
     // Use Rigidbody for proper collisions and triggers
-    [SerializeField] private new Rigidbody2D rigidbody;
+    [SerializeField] private Rigidbody2D rigidbody;
 
     [SerializeField] private Collider2D hitCollider;
     public Collider2D HitCollider => hitCollider;

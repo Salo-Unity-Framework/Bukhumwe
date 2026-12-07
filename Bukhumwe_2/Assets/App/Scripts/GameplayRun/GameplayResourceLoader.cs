@@ -13,7 +13,7 @@ public class GameplayResourceLoader : SceneResourceLoaderBase
     private AsyncOperationHandle<Enemy> loadedEnemyHandle;
     private AsyncOperationHandle<ScorePopup> loadedScorePopupHandle;
 
-    public override async UniTask Load()
+    public override async UniTask LoadAsync()
     {
         await loadEnemy();
         await loadScorePopup();
@@ -73,7 +73,7 @@ public class GameplayResourceLoader : SceneResourceLoaderBase
         await ScorePopupPooler.Instance.InitializeAsync();
     }
 
-    public override UniTask Unload()
+    public override UniTask UnloadAsync()
     {
         //AppSOHolder.Instance.RunConfig.EnemyPrefabReference.ReleaseAsset(); // does not work
         AppSOHolder.Instance.RunConfig.EnemyPrefabReference.ReleaseInstance(loadedEnemyHandle); // works
