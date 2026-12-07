@@ -11,12 +11,6 @@ public class ScorePopupPooler : StaticInstanceOf<ScorePopupPooler>
 {
     private ObjectPool<ScorePopup> pool;
 
-    // During warmup, object instantiation will be moved to the next frame
-    // if the last instantiations took too long. This ensures framerate
-    // remains smooth without prolonging loading.
-    private float currentBatchStartTime;
-    private const float BATCH_SECONDS = 0.040f; // 40ms batches for 25fps minimum
-
     private const int DEFAULT_CAPACITY = 10;
 
     public ScorePopup Get() => pool.Get();
@@ -53,18 +47,13 @@ public class ScorePopupPooler : StaticInstanceOf<ScorePopupPooler>
     private async UniTask warmUpAsync()
     {
         var items = new ScorePopup[DEFAULT_CAPACITY];
-        currentBatchStartTime = Time.realtimeSinceStartup;
 
         for (int i = 0; i < DEFAULT_CAPACITY; i++)
         {
             items[i] = pool.Get();
 
-            // Continue instantiating in the next frame if the time threshold was crossed
-            if (Time.realtimeSinceStartup - currentBatchStartTime >= BATCH_SECONDS)
-            {
-                await UniTask.Yield();
-                currentBatchStartTime = Time.realtimeSinceStartup;
-            }
+            // Carries on in the next frame once this frame's loading budget is spent
+            await FrameLoadBudgeter.YieldIfSpentAsync();
         }
 
         for (int i = 0; i < DEFAULT_CAPACITY; i++)
