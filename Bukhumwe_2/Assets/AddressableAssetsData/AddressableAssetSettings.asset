@@ -15,7 +15,7 @@ MonoBehaviour:
   m_DefaultGroup: 07c8c2739d7c1c74c848ba99270c88f4
   m_currentHash:
     serializedVersion: 2
-    Hash: 5292b6cc860afee8f1d9f9b252dadaac
+    Hash: 00000000000000000000000000000000
   m_ExtractTypeTreeData: 0
   m_DisableWriteTypeTree: 0
   m_OptimizeCatalogSize: 0
@@ -60,7 +60,7 @@ MonoBehaviour:
   m_ContentStateBuildPathProfileVariableName: <default settings path>
   m_CustomContentStateBuildPath: 
   m_ContentStateBuildPath: 
-  m_BuildAddressablesWithPlayerBuild: 0
+  m_BuildAddressablesWithPlayerBuild: 1
   m_overridePlayerVersion: '[UnityEditor.PlayerSettings.bundleVersion]'
   m_GroupAssets:
   - {fileID: 11400000, guid: 32ba733f7bb583044bd2509fa2d947c1, type: 2}
