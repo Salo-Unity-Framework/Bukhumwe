@@ -9,7 +9,6 @@ public class EnemySpawner : MonoBehaviour
     [SerializeField] private RunConfigSO runConfig;
     [SerializeField] private RunRuntimeDataSO runRuntimeData;
 
-    private bool isPlaying = false; // will spawn while playing only
     private float lastSpawnTime;
 
     // Time after lastSpawnTime to spawn again. This will decrease as the run progresses
@@ -17,24 +16,17 @@ public class EnemySpawner : MonoBehaviour
 
     private void OnEnable()
     {
-        RunEvents.OnRunStateChanged += handleRunStateChanged;
         RunEvents.OnEnemyReleaseReady += handleEnemyReleaseReady;
     }
 
     private void OnDisable()
     {
-        RunEvents.OnRunStateChanged -= handleRunStateChanged;
         RunEvents.OnEnemyReleaseReady -= handleEnemyReleaseReady;
     }
 
     private void Update()
     {
         tryToSpawn();
-    }
-
-    private void handleRunStateChanged(RunState _, RunState newState)
-    {
-        isPlaying = (newState == RunState.Play); // Toggle spawn
     }
 
     private void handleEnemyReleaseReady(Enemy enemy)
@@ -44,7 +36,7 @@ public class EnemySpawner : MonoBehaviour
 
     private void tryToSpawn()
     {
-        if (!isPlaying) return; // Spawn only during Play state
+        if (runRuntimeData.CurrentRunState != RunState.Play) return; // Spawn only during Play state
         if ((Time.time - lastSpawnTime) < spawnIntervalSeconds) return; // too soon after last spawn
 
         spawn();
