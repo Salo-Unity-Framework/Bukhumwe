@@ -35,7 +35,7 @@ public class PlayerHealthUIHandler : MonoBehaviour
 
     private void handleHealthUpdated(int _, int updatedHealth)
     {
-        var fillPercentage = (float)updatedHealth / AppSOHolder.Instance.RunConfig.StartintPlayerHealth;
+        var fillPercentage = (float)updatedHealth / AppSOHolder.Instance.RunConfig.StartingPlayerHealth;
         fillPercentage = Mathf.Clamp01(fillPercentage); // Don't go beyond [0,1]
 
         healthBarImageUI.fillAmount = fillPercentage;

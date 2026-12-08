@@ -35,9 +35,9 @@ public static class RunEvents
     /// <summary>
     /// Score was updated on the RunRuntimeData SO during a run
     /// </summary>
-    public static event Action<ScoreEventArgs> OnScoreUdpated;
+    public static event Action<ScoreEventArgs> OnScoreUpdated;
     public static void ScoreUpdated(ScoreEventArgs eventArgs)
-        => OnScoreUdpated?.Invoke(eventArgs);
+        => OnScoreUpdated?.Invoke(eventArgs);
 
     /// <summary>
     /// Player health has changed. This could be from a reset or player hit.

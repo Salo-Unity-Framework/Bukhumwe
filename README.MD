@@ -31,7 +31,7 @@ ScriptableObject assets derived from the framework's `RuntimeDataSOBase` class a
 
 For example, the `PlayerStatsRuntimeData` asset has a `LastScore` field that is updated by one system and is accessed by other totally separate systems. All decoupled, and this works across separate scenes.
 
-The values assigned during Editor-Play are discarded so they don't pollute source control.
+When Editor-Play ends, every field is reset to its type's default (such as 0 or null) so values set during Play don't pollute source control. Values from field initializers or the Inspector aren't kept either, so starting values go in a Config asset.
 
 ### Config data
 

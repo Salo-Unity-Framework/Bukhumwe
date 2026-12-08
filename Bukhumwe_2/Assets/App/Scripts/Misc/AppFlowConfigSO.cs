@@ -2,7 +2,7 @@ using Salo.Infrastructure;
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "AppFlowConfig", menuName = "Bukhumwe/AppData/AppFlow Config")]
-public class AppFlowConfigSO : ScriptableObject
+public class AppFlowConfigSO : ConfigSOBase
 {
     [Tooltip("The gameplay scene")]
     [SerializeField] private SceneReference gameplayScene;

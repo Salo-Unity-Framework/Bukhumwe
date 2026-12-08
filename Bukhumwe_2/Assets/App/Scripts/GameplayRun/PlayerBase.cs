@@ -34,8 +34,8 @@ public class PlayerBase : MonoBehaviour
     private void Start()
     {
         // Set starting health
-        runRuntimeData.CurrentPlayerHealth = runConfig.StartintPlayerHealth;
-        RunEvents.HealthUpdated(runConfig.StartintPlayerHealth, runRuntimeData.CurrentPlayerHealth);
+        runRuntimeData.CurrentPlayerHealth = runConfig.StartingPlayerHealth;
+        RunEvents.HealthUpdated(runConfig.StartingPlayerHealth,runRuntimeData.CurrentPlayerHealth);
     }
 
     private void OnTriggerEnter2D(Collider2D collision)

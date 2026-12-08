@@ -12,15 +12,15 @@ public class GameplayScoreUIHandler : MonoBehaviour
 
     private void OnEnable()
     {
-        RunEvents.OnScoreUdpated += handleScoreUdpated;
+        RunEvents.OnScoreUpdated += handleScoreUpdated;
     }
 
     private void OnDisable()
     {
-        RunEvents.OnScoreUdpated -= handleScoreUdpated;
+        RunEvents.OnScoreUpdated -= handleScoreUpdated;
     }
 
-    private void handleScoreUdpated(RunEvents.ScoreEventArgs eventArgs)
+    private void handleScoreUpdated(RunEvents.ScoreEventArgs eventArgs)
     {
         scoreTextUI.text = eventArgs.updatedScore.ToString();
 
