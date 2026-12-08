@@ -39,8 +39,5 @@ public class ScorePopup : MonoBehaviour
     }
 
     [NaughtyAttributes.Button]
-    private void debugShow()
-    {
-        Show(18, Vector3.zero);
-    }
+    private void debugShow() => Show(18, Vector3.zero).Forget();
 }

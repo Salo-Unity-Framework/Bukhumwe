@@ -110,8 +110,5 @@ public class BukhumweController : StaticInstanceOf<BukhumweController>
     private void debugHide() => hide();
 
     [NaughtyAttributes.Button]
-    private async void debugGameOver()
-    {
-        await PlayGameOverAsync();
-    }
+    private void debugGameOver() => PlayGameOverAsync().Forget();
 }

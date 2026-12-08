@@ -25,10 +25,11 @@ public class TitleFlowManager : MonoBehaviour
         BukhumweController.Instance.ShowTitle();
     }
 
-    private async void handleEnemyHit(Enemy _)
-    {
-        // The title scene has a single enemy that can be hit to start gameplay
+    // The title scene has a single enemy that can be hit to start gameplay
+    private void handleEnemyHit(Enemy _) => startGameAsync().Forget();
 
+    private async UniTaskVoid startGameAsync()
+    {
         var appFlowConfig = AppSOHolder.Instance.AppFlowConfig;
 
         // Animate the title

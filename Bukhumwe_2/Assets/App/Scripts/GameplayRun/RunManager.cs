@@ -36,7 +36,9 @@ public class RunManager : MonoBehaviour
         runRuntimeData.ViewportExtent = new Vector2(x, y);
     }
 
-    private async void handleSceneReady()
+    private void handleSceneReady() => startRunAsync().Forget();
+
+    private async UniTaskVoid startRunAsync()
     {
         setRunState(RunState.Intro);
 

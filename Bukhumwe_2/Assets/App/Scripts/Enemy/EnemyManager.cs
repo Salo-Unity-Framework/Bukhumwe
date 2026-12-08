@@ -40,7 +40,9 @@ public class EnemyManager : MonoBehaviour
         runRuntimeData.ActiveEnemies.Remove(enemy.HitCollider);
     }
 
-    private async void handlePlayerDeath()
+    private void handlePlayerDeath() => releaseEnemiesAsync().Forget();
+
+    private async UniTaskVoid releaseEnemiesAsync()
     {
         // Release enemies on player death when the death animations start.
         // Using ToList() since ActiveEnemies will be modified in the loop.
