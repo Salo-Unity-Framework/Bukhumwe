@@ -52,8 +52,7 @@ MonoBehaviour:
   visuals: {fileID: 6644501353062053215}
   aliveVisuals: {fileID: 5465008725441004539}
   deathVisuals: {fileID: 6394853334937785388}
-  Speed: 0
-  NormalizedDirection: {x: 0, y: 0, z: 0}
+  deathAnimator: {fileID: 7418935256196060705}
 --- !u!50 &7901465422295272332
 Rigidbody2D:
   serializedVersion: 5
@@ -357,6 +356,11 @@ Transform:
 --- !u!1 &6394853334937785388 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 7957665152881020430, guid: 4612b7aabd5e33e428f7d1f5dadc6334, type: 3}
+  m_PrefabInstance: {fileID: 3949757416463800866}
+  m_PrefabAsset: {fileID: 0}
+--- !u!95 &7418935256196060705 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 5775023468885707779, guid: 4612b7aabd5e33e428f7d1f5dadc6334, type: 3}
   m_PrefabInstance: {fileID: 3949757416463800866}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &5111029422790193400

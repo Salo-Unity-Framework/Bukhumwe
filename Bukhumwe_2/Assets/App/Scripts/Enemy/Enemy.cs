@@ -18,6 +18,7 @@ public class Enemy : MonoBehaviour
     [SerializeField] private Transform visuals;
     [SerializeField] private GameObject aliveVisuals;
     [SerializeField] private GameObject deathVisuals;
+    [SerializeField] private Animator deathAnimator;
 
     // Set by Launch
     private float speed;
@@ -98,8 +99,11 @@ public class Enemy : MonoBehaviour
     {
         toggleVisualsAndCollider(isAlive: false); // wil enable and start explosion animation
 
-        // HACK: Hard code the wait time. This should be the explosion animation time
-        await UniTask.Delay(420, cancellationToken: disableSource.Token);
+        // Activating deathVisuals restarts the explosion, even when reused.
+        // Its one state doesn't loop, so it has ended at normalizedTime 1
+        await UniTask.WaitUntil(deathAnimator,
+            static animator => animator.GetCurrentAnimatorStateInfo(0).normalizedTime >= 1f,
+            cancellationToken: disableSource.Token);
 
         deathVisuals.SetActive(false);
 
