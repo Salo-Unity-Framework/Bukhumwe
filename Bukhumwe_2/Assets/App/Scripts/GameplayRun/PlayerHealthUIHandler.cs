@@ -28,7 +28,7 @@ public class PlayerHealthUIHandler : MonoBehaviour
         switch (newState)
         {
             case RunState.Intro:
-                healthBarImageUI.DOFade(1, 1f).From(0).SetDelay(1f);
+                healthBarImageUI.DOFade(1, 1f).From(0).SetDelay(1f).SetLink(gameObject);
                 break;
         }
     }

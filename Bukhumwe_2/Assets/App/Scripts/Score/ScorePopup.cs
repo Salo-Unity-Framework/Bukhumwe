@@ -45,9 +45,12 @@ public class ScorePopup : MonoBehaviour
 
         transform.position = enemyPosition + SPAWN_OFFSET;
 
-        // Animate
-        _ = scoreTextUI.DOFade(0, DURATION_SECONDS).From(1f);
-        _ = transform.DOLocalMoveY(transform.position.y + Y_AMOUNT, DURATION_SECONDS);
+        // Animate. Going back to the pool doesn't destroy the popup, so
+        // the tweens that aren't awaited are killed when it's disabled
+        _ = scoreTextUI.DOFade(0, DURATION_SECONDS).From(1f)
+            .SetLink(gameObject, LinkBehaviour.KillOnDisable);
+        _ = transform.DOLocalMoveY(transform.position.y + Y_AMOUNT, DURATION_SECONDS)
+            .SetLink(gameObject, LinkBehaviour.KillOnDisable);
         // KillAndCancelAwait, since a plain Kill would let the await finish normally
         await scoreTextUI.transform.DOScale(1.2f, DURATION_SECONDS)
             .From(1f) .SetEase(Ease.InCubic)

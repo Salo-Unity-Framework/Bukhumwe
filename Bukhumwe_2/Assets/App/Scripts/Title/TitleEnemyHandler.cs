@@ -54,7 +54,8 @@ public class TitleEnemyHandler : MonoBehaviour
         // Instantiate the loaded enemy and animate it in
         instantiatedEnemy = Instantiate(loadedEnemyPrefab);
         instantiatedEnemy.transform.DOScale(1, 1f)
-            .From(0).SetEase(Ease.InCubic);
+            .From(0).SetEase(Ease.InCubic)
+            .SetLink(instantiatedEnemy.gameObject);
 
         shouldCheckPlayerInput = true;
     }
