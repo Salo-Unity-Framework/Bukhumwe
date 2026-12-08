@@ -11,11 +11,11 @@ public class GameplayResourceLoader : SceneResourceLoaderBase
 {
     public override async UniTask LoadAsync()
     {
-        await loadEnemy();
-        await loadScorePopup();
+        await loadEnemyAsync();
+        await loadScorePopupAsync();
     }
 
-    private async UniTask loadEnemy()
+    private async UniTask loadEnemyAsync()
     {
         var enemyPrefab = await AppSOHolder.Instance.RunConfig.EnemyPrefabReference.LoadComponentAsync<Enemy>();
 
@@ -29,7 +29,7 @@ public class GameplayResourceLoader : SceneResourceLoaderBase
         await EnemyPooler.Instance.InitializeAsync();
     }
 
-    private async UniTask loadScorePopup()
+    private async UniTask loadScorePopupAsync()
     {
         var scorePopupPrefab = await AppSOHolder.Instance.RunConfig.ScorePopupReference.LoadComponentAsync<ScorePopup>();
 

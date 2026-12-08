@@ -54,11 +54,11 @@ public class RunManager : MonoBehaviour
         // Trigger player death on 0 health
         if (updatedHealth <= 0)
         {
-            processPlayerDeath().Forget();
+            processPlayerDeathAsync().Forget();
         }
     }
 
-    private async UniTaskVoid processPlayerDeath()
+    private async UniTaskVoid processPlayerDeathAsync()
     {
         // Taken before the first await: reading it once RunManager is destroyed throws
         var cancellationToken = destroyCancellationToken;

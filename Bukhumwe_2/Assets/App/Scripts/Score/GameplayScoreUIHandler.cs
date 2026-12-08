@@ -27,15 +27,15 @@ public class GameplayScoreUIHandler : MonoBehaviour
         // Spawn score indication if non-zero delta. Zero delta is for reset etc
         if (eventArgs.scoreDelta != 0)
         {
-            spawnScoreIndicator(eventArgs.scoreDelta, eventArgs.scorePosition).Forget();
+            spawnScoreIndicatorAsync(eventArgs.scoreDelta, eventArgs.scorePosition).Forget();
         }
     }
 
-    private async UniTaskVoid spawnScoreIndicator(int scoreDelta, Vector3 scorePosition)
+    private async UniTaskVoid spawnScoreIndicatorAsync(int scoreDelta, Vector3 scorePosition)
     {
         var scorePopup = ScorePopupPooler.Instance.Get();
 
-        await scorePopup.Show(scoreDelta, scorePosition);
+        await scorePopup.ShowAsync(scoreDelta, scorePosition);
 
         // Release back to pool after it finishes animating
         ScorePopupPooler.Instance.Release(scorePopup);

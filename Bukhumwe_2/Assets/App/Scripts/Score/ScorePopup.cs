@@ -36,7 +36,7 @@ public class ScorePopup : MonoBehaviour
     /// <summary>
     /// Show the score and then wait to be released
     /// </summary>
-    public async UniTask Show(int score, Vector3 enemyPosition)
+    public async UniTask ShowAsync(int score, Vector3 enemyPosition)
     {
         stringBuilder.Clear();
         stringBuilder.Append('+');
@@ -55,5 +55,5 @@ public class ScorePopup : MonoBehaviour
     }
 
     [NaughtyAttributes.Button]
-    private void debugShow() => Show(18, Vector3.zero).Forget();
+    private void debugShow() => ShowAsync(18, Vector3.zero).Forget();
 }

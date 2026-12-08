@@ -67,7 +67,7 @@ public class Enemy : MonoBehaviour
     public virtual void ProcessHit()
     {
         RunEvents.EnemyHit(this);
-        destroy().Forget();
+        destroyAsync().Forget();
     }
 
     private void OnTriggerEnter2D(Collider2D collision)
@@ -78,7 +78,7 @@ public class Enemy : MonoBehaviour
         // The enemy has hit the player base. PlayerBase
         // will process its own trigger event.
 
-        destroy().Forget();
+        destroyAsync().Forget();
     }
 
     private void toggleVisualsAndCollider(bool isAlive)
@@ -88,7 +88,7 @@ public class Enemy : MonoBehaviour
         deathVisuals.SetActive(!isAlive);
     }
 
-    private async UniTaskVoid destroy()
+    private async UniTaskVoid destroyAsync()
     {
         toggleVisualsAndCollider(isAlive: false); // wil enable and start explosion animation
 
