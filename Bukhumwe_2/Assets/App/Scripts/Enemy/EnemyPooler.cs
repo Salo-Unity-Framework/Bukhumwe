@@ -22,8 +22,7 @@ public class EnemyPooler : StaticInstanceOf<EnemyPooler>
         var prefab = AppSOHolder.Instance.RunRuntimeData.LoadedEnemyPrefab;
 
         pool = new ObjectPool<Enemy>(
-            createFunc: () => Instantiate(prefab),
-            actionOnGet: getEnemy,
+            createFunc: () => createEnemy(prefab),
             actionOnRelease: releaseEnemy,
             actionOnDestroy: e => Destroy(e),
             collectionCheck: Application.isEditor, // Safety check during development
@@ -34,10 +33,13 @@ public class EnemyPooler : StaticInstanceOf<EnemyPooler>
         await warmUpAsync();
     }
 
-    private void getEnemy(Enemy enemy)
+    // Enemies wait inactive in the pool. Enemy.Launch activates
+    // each one once it's been placed where it spawns
+    private Enemy createEnemy(Enemy prefab)
     {
-        enemy.gameObject.SetActive(true);
-        enemy.Reset();
+        var enemy = Instantiate(prefab);
+        enemy.gameObject.SetActive(false);
+        return enemy;
     }
 
     private void releaseEnemy(Enemy enemy)

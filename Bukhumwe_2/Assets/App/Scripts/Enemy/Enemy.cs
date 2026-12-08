@@ -19,11 +19,11 @@ public class Enemy : MonoBehaviour
     [SerializeField] private GameObject aliveVisuals;
     [SerializeField] private GameObject deathVisuals;
 
-    [Header("Runtime data")]
+    // Set by Launch
+    private float speed;
+    public float Speed => speed;
 
-    // Should be set on spawn by EnemySpawner
-    public float Speed;
-    public Vector3 NormalizedDirection;
+    private Vector3 normalizedDirection;
 
     // Going back to the pool disables an enemy without destroying it,
     // so its waits take this instead of destroyCancellationToken.
@@ -38,20 +38,26 @@ public class Enemy : MonoBehaviour
         disableSource.Dispose();
     }
 
-    private void Start()
-    {
-        // Rotate visuals so flames face along the direction of travel
-        visuals.up = -NormalizedDirection;
-    }
-
     private void FixedUpdate()
     {
         move();
     }
 
-    public void Reset()
+    /// <summary>
+    /// Sets up an enemy taken from the pool, then activates it so
+    /// that nothing on it starts from where it was last used.
+    /// </summary>
+    public void Launch(Vector3 position, float speed, Vector3 normalizedDirection)
     {
+        transform.position = position;
+        this.speed = speed;
+        this.normalizedDirection = normalizedDirection;
+
+        // Rotate visuals so flames face along the direction of travel
+        visuals.up = -normalizedDirection;
         toggleVisualsAndCollider(isAlive: true);
+
+        gameObject.SetActive(true);
     }
 
     private void move()
@@ -59,7 +65,7 @@ public class Enemy : MonoBehaviour
         // Move in Play state only
         if (AppSOHolder.Instance.RunRuntimeData.CurrentRunState != RunState.Play) return;
 
-        var newPosition = transform.position + Time.deltaTime * Speed * NormalizedDirection;
+        var newPosition = transform.position + Time.deltaTime * speed * normalizedDirection;
         rigidbody.MovePosition(newPosition);
     }
 

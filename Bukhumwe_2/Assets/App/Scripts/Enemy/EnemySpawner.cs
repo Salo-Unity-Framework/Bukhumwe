@@ -57,13 +57,13 @@ public class EnemySpawner : MonoBehaviour
     {
         var spawnPosition = getRandomSpawnPosition();
 
-        var enemy = EnemyPooler.Instance.Get(); // enemy.Reset() is called by the pooler
+        var speed = generateSpeed();
+        var normalizedDirection = generateNormalizedDirection(spawnPosition);
 
         // Note: Enemy will be Released on RunEvents.OnEnemyReleaseReady handler here
 
-        enemy.gameObject.transform.position = spawnPosition;
-        enemy.Speed = generateSpeed();
-        enemy.NormalizedDirection = generateNormalizedDirection(spawnPosition);
+        var enemy = EnemyPooler.Instance.Get();
+        enemy.Launch(spawnPosition, speed, normalizedDirection);
 
         RunEvents.EnemySpawned(enemy);
     }
