@@ -47,7 +47,7 @@ public class PlayerBase : MonoBehaviour
 
         // Decrease health and trigger event
         runRuntimeData.CurrentPlayerHealth -= runConfig.EnemyDamage;
-        RunEvents.HealthUpdated(runConfig.EnemyDamage, runRuntimeData.CurrentPlayerHealth);
+        RunEvents.HealthUpdated(-runConfig.EnemyDamage, runRuntimeData.CurrentPlayerHealth);
 
         visuals.DOShakePosition(HIT_SHAKE_SECONDS, HIT_SHAKE_STRENGTH, 200, 180)
             .SetLink(gameObject);

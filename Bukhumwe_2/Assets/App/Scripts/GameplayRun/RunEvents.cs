@@ -40,8 +40,8 @@ public static class RunEvents
         => OnScoreUpdated?.Invoke(eventArgs);
 
     /// <summary>
-    /// Player health has changed. This could be from a reset or player hit.
-    /// Parameters are <healthDelta, updatedHealth>
+    /// Player health has changed, from a reset or a player hit. Parameters are
+    /// <healthDelta, updatedHealth>, where healthDelta is negative for a hit
     /// </summary>
     public static event Action<int, int> OnHealthUpdated;
     public static void HealthUpdated(int healthDelta, int updatedHealth)
