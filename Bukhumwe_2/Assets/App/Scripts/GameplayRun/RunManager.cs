@@ -51,8 +51,9 @@ public class RunManager : MonoBehaviour
 
     private void handleHealthUpdated(int _, int updatedHealth)
     {
-        // Trigger player death on 0 health
-        if (updatedHealth <= 0)
+        // Trigger player death on 0 health. Only from Play, since two enemies
+        // reaching the base in the same physics step would trigger it twice
+        if (updatedHealth <= 0 && runRuntimeData.CurrentRunState == RunState.Play)
         {
             processPlayerDeathAsync().Forget();
         }
