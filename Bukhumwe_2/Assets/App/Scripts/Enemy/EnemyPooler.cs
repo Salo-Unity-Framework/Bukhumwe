@@ -24,7 +24,7 @@ public class EnemyPooler : StaticInstanceOf<EnemyPooler>
         pool = new ObjectPool<Enemy>(
             createFunc: () => createEnemy(prefab),
             actionOnRelease: releaseEnemy,
-            actionOnDestroy: e => Destroy(e),
+            actionOnDestroy: e => Destroy(e.gameObject),
             collectionCheck: Application.isEditor, // Safety check during development
             defaultCapacity: DEFAULT_CAPACITY, // 10
             maxSize: 25

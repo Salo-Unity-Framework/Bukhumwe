@@ -25,7 +25,7 @@ public class ScorePopupPooler : StaticInstanceOf<ScorePopupPooler>
             createFunc: () => Instantiate(prefab),
             actionOnGet: get,
             actionOnRelease: release,
-            actionOnDestroy: e => Destroy(e),
+            actionOnDestroy: e => Destroy(e.gameObject),
             collectionCheck: Application.isEditor, // Safety check during development
             defaultCapacity: DEFAULT_CAPACITY, // 10
             maxSize: 25
