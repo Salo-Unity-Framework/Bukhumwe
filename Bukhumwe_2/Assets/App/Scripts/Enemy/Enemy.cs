@@ -1,4 +1,5 @@
 using Cysharp.Threading.Tasks;
+using System.Threading;
 using UnityEngine;
 
 /// <summary>
@@ -23,6 +24,19 @@ public class Enemy : MonoBehaviour
     // Should be set on spawn by EnemySpawner
     public float Speed;
     public Vector3 NormalizedDirection;
+
+    // Going back to the pool disables an enemy without destroying it,
+    // so its waits take this instead of destroyCancellationToken.
+    // We want to cancel on OnDisable instead of OnDestroy.
+    private CancellationTokenSource disableSource;
+
+    private void OnEnable() => disableSource = new CancellationTokenSource();
+
+    private void OnDisable()
+    {
+        disableSource.Cancel();
+        disableSource.Dispose();
+    }
 
     private void Start()
     {
@@ -79,7 +93,7 @@ public class Enemy : MonoBehaviour
         toggleVisualsAndCollider(isAlive: false); // wil enable and start explosion animation
 
         // HACK: Hard code the wait time. This should be the explosion animation time
-        await UniTask.Delay(420);
+        await UniTask.Delay(420, cancellationToken: disableSource.Token);
 
         deathVisuals.SetActive(false);
 

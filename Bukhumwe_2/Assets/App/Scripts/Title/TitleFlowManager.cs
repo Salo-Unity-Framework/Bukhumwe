@@ -30,13 +30,16 @@ public class TitleFlowManager : MonoBehaviour
 
     private async UniTaskVoid startGameAsync()
     {
+        // Taken before the first await: reading it once this is destroyed throws
+        var cancellationToken = destroyCancellationToken;
+
         var appFlowConfig = AppSOHolder.Instance.AppFlowConfig;
 
         // Animate the title
         await BukhumweController.Instance.PlayGameStartAsync();
 
         // Load the gameplayScene a little after the start effects completes
-        await UniTask.Delay(250);
+        await UniTask.Delay(250, cancellationToken: cancellationToken);
         SceneLoadEvents.MajorSceneLoadRequested(appFlowConfig.GameplayScene);
     }
 }

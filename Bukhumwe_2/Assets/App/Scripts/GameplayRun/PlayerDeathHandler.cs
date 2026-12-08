@@ -19,7 +19,7 @@ public class PlayerDeathHandler : StaticInstanceOf<PlayerDeathHandler>
     public async UniTask HandlePlayerDeathAsync()
     {
         // On enemy death, delay before starting effects
-        await UniTask.Delay(runConfig.GameOverPauseMilliseconds);
+        await UniTask.Delay(runConfig.GameOverPauseMilliseconds, cancellationToken: destroyCancellationToken);
 
         // Play death SFX
         SfxPlayer.Instance.PlayOneShot(runConfig.GameOverClip);

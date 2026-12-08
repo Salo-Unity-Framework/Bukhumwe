@@ -43,7 +43,7 @@ public class RunManager : MonoBehaviour
         setRunState(RunState.Intro);
 
         // Wait before starting gameplay
-        await UniTask.Delay(runConfig.RunIntroMilliseconds);
+        await UniTask.Delay(runConfig.RunIntroMilliseconds, cancellationToken: destroyCancellationToken);
 
         runRuntimeData.StartTime = Time.time;
         setRunState(RunState.Play);
@@ -60,13 +60,16 @@ public class RunManager : MonoBehaviour
 
     private async UniTaskVoid processPlayerDeath()
     {
+        // Taken before the first await: reading it once RunManager is destroyed throws
+        var cancellationToken = destroyCancellationToken;
+
         setRunState(RunState.Outro);
         RunEvents.PlayerDeath();
 
         await PlayerDeathHandler.Instance.HandlePlayerDeathAsync();
 
         // Load title scene after a small delay
-        await UniTask.Delay(500);
+        await UniTask.Delay(500, cancellationToken: cancellationToken);
         SceneLoadEvents.TitleSceneLoadRequested();
     }
 
