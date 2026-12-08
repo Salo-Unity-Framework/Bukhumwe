@@ -97,7 +97,7 @@ public class Enemy : MonoBehaviour
 
     private async UniTaskVoid destroyAsync()
     {
-        toggleVisualsAndCollider(isAlive: false); // wil enable and start explosion animation
+        toggleVisualsAndCollider(isAlive: false); // will enable and start explosion animation
 
         // Activating deathVisuals restarts the explosion, even when reused.
         // Its one state doesn't loop, so it has ended at normalizedTime 1

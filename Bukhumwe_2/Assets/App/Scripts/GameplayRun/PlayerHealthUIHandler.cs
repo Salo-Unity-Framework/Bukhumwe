@@ -1,6 +1,5 @@
 using DG.Tweening;
 using UnityEngine;
-using UnityEngine.Serialization;
 using UnityEngine.UI;
 
 /// <summary>
@@ -8,7 +7,6 @@ using UnityEngine.UI;
 /// </summary>
 public class PlayerHealthUIHandler : MonoBehaviour
 {
-    [FormerlySerializedAs("healthBarImage")]
     [SerializeField] private Image healthBarImageUI;
 
     private void OnEnable()

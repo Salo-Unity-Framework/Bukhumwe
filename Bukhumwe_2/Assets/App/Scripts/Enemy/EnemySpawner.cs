@@ -117,12 +117,12 @@ public class EnemySpawner : MonoBehaviour
         }
         else
         {
-            // Afther the max difficulty time, keep increasing speed linearly
+            // After the max difficulty time, keep increasing speed linearly
             speed = difficultyProfile.SpeedAtStartSeconds
                 + timeFraction * (difficultyProfile.SpeedAtEndSeconds - difficultyProfile.SpeedAtStartSeconds);
         }
 
-        // Random around a value. Eg: interval of 2 with sigma factor of 0.3
+        // Random around a value. Eg: speed of 2 with sigma factor of 0.3
         var randomMultiplier = Random.Range(1 - difficultyProfile.SpeedSigma, 1 + difficultyProfile.SpeedSigma); // [0.7, 1.3]
         speed = speed * randomMultiplier; // [1.4, 2.6]
 

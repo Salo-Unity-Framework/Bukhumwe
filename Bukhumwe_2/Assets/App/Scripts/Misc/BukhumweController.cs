@@ -6,7 +6,7 @@ using UnityEngine;
 
 /// <summary>
 /// This script on the Bukhumwe prefab listens to events
-/// to control the text visibility an animations
+/// to control the text visibility and animations
 /// </summary>
 public class BukhumweController : StaticInstanceOf<BukhumweController>
 {
@@ -22,7 +22,7 @@ public class BukhumweController : StaticInstanceOf<BukhumweController>
     [SerializeField] private TMP_Text mweAnimated2;
     [SerializeField] private TMP_Text mweAnimated3;
 
-    // Called by TitleFlowManager. Animate the title in
+    // Called by TitleFlowManager. Show the title
     public void ShowTitle()
     {
         bukhumweText.gameObject.SetActive(true);

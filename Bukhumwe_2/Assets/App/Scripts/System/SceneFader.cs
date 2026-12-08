@@ -1,7 +1,6 @@
 using Cysharp.Threading.Tasks;
 using Salo.Infrastructure;
 using UnityEngine;
-using UnityEngine.Serialization;
 using UnityEngine.UI;
 
 // This bootstrapped system (on SceneFader prefab)
@@ -14,7 +13,6 @@ public class SceneFader : SceneFaderBase
 
     [Header("References")]
     [SerializeField] private Canvas canvasUI;
-    [FormerlySerializedAs("faderImage")]
     [SerializeField] private Image faderImageUI;
 
     // Lets a newer fade take over from one that's still running
