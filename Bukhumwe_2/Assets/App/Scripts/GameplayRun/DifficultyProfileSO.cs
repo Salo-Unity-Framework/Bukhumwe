@@ -26,7 +26,7 @@ public class DifficultyProfileSO : ScriptableObject
     [SerializeField] private AnimationCurve spawnIntervalCurve;
     public AnimationCurve SpawnIntervalCurve => spawnIntervalCurve;
 
-    [Tooltip("Factor to randomize spawn interval. Eg: Value of 0.3 will randomize" +
+    [Tooltip("Factor to randomize spawn interval. Eg: Value of 0.3 will randomize " +
         "spawn interval of 2 between 1.4 and 2.6 (0.3 * 2 on both sides of 2)")]
     [SerializeField] private float spawnIntervalSigma;
     public float SpawnIntervalSigma => spawnIntervalSigma;

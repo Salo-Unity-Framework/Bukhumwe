@@ -18,7 +18,7 @@ public class RunConfigSO : ConfigSOBase
     [SerializeField] private ComponentReferenceEnemy enemyPrefabReference;
     public ComponentReferenceEnemy EnemyPrefabReference => enemyPrefabReference;
 
-    [Tooltip("THe Addressable ScorepPopup prefab")]
+    [Tooltip("The Addressable ScorePopup prefab")]
     [SerializeField] private ComponentReferenceScorePopup scorePopupReference;
     public ComponentReferenceScorePopup ScorePopupReference => scorePopupReference;
 
@@ -38,7 +38,7 @@ public class RunConfigSO : ConfigSOBase
 
     [Tooltip("The health the player starts with")]
     [SerializeField] private int startingPlayerHealth;
-    public int StartintPlayerHealth => startingPlayerHealth;
+    public int StartingPlayerHealth => startingPlayerHealth;
 
     [Tooltip("The damage an enemy causes to player's health")]
     [SerializeField] private int enemyDamage;
@@ -54,7 +54,7 @@ public class RunConfigSO : ConfigSOBase
     [SerializeField] private AudioClip enemyHitClip;
     public AudioClip EnemyHitClip => enemyHitClip;
 
-    [Tooltip("The SFX to play on plyer hit")]
+    [Tooltip("The SFX to play on player hit")]
     [SerializeField] private AudioClip playerHitClip;
     public AudioClip PlayerHitClip => playerHitClip;
 

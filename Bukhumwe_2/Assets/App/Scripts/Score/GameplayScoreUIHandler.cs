@@ -12,30 +12,30 @@ public class GameplayScoreUIHandler : MonoBehaviour
 
     private void OnEnable()
     {
-        RunEvents.OnScoreUdpated += handleScoreUdpated;
+        RunEvents.OnScoreUpdated += handleScoreUpdated;
     }
 
     private void OnDisable()
     {
-        RunEvents.OnScoreUdpated -= handleScoreUdpated;
+        RunEvents.OnScoreUpdated -= handleScoreUpdated;
     }
 
-    private void handleScoreUdpated(RunEvents.ScoreEventArgs eventArgs)
+    private void handleScoreUpdated(RunEvents.ScoreEventArgs eventArgs)
     {
         scoreTextUI.text = eventArgs.updatedScore.ToString();
 
         // Spawn score indication if non-zero delta. Zero delta is for reset etc
         if (eventArgs.scoreDelta != 0)
         {
-            spawnScoreIndicator(eventArgs.scoreDelta, eventArgs.scorePosition).Forget();
+            spawnScoreIndicatorAsync(eventArgs.scoreDelta, eventArgs.scorePosition).Forget();
         }
     }
 
-    private async UniTaskVoid spawnScoreIndicator(int scoreDelta, Vector3 scorePosition)
+    private async UniTaskVoid spawnScoreIndicatorAsync(int scoreDelta, Vector3 scorePosition)
     {
         var scorePopup = ScorePopupPooler.Instance.Get();
 
-        await scorePopup.Show(scoreDelta, scorePosition);
+        await scorePopup.ShowAsync(scoreDelta, scorePosition);
 
         // Release back to pool after it finishes animating
         ScorePopupPooler.Instance.Release(scorePopup);

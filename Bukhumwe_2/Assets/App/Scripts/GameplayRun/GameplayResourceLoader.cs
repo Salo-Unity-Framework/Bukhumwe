@@ -1,7 +1,7 @@
 using Cysharp.Threading.Tasks;
 using Salo.Infrastructure;
+using System;
 using UnityEngine;
-using UnityEngine.ResourceManagement.AsyncOperations;
 
 /// <summary>
 /// This loader is part of the GameplayRun prefab. It loads assets for the run.
@@ -9,78 +9,52 @@ using UnityEngine.ResourceManagement.AsyncOperations;
 /// </summary>
 public class GameplayResourceLoader : SceneResourceLoaderBase
 {
-    // Needed for unload
-    private AsyncOperationHandle<Enemy> loadedEnemyHandle;
-    private AsyncOperationHandle<ScorePopup> loadedScorePopupHandle;
-
-    public override async UniTask Load()
+    public override async UniTask LoadAsync()
     {
-        await loadEnemy();
-        await loadScorePopup();
+        await loadEnemyAsync();
+        await loadScorePopupAsync();
     }
 
-    private async UniTask loadEnemy()
+    private async UniTask loadEnemyAsync()
     {
-        var runRuntimeData = AppSOHolder.Instance.RunRuntimeData;
+        var enemyPrefab = await AppSOHolder.Instance.RunConfig.EnemyPrefabReference.LoadComponentAsync<Enemy>();
 
-        // Do not reload if already loaded. This should not happen
-        if (null != runRuntimeData.LoadedEnemyPrefab) return;
+        // The run can't work without it, so fail the scene load
+        if (null == enemyPrefab) throw new InvalidOperationException("[GameplayResourceLoader] Error loading Enemy prefab");
 
-        var enemyPrefabReference = AppSOHolder.Instance.RunConfig.EnemyPrefabReference;
-        var handle = enemyPrefabReference.LoadAssetAsync();
-        await handle.Task.AsUniTask();
-
-        if (handle.Status != AsyncOperationStatus.Succeeded)
-        {
-            Debug.LogError("[GameplayResourceLoader] Error loading Enemy prefab");
-            return;
-        }
-
-        // Loaded successfully. Save the handle and the loaded prefab.
-        // The loaded prefab can now be Instantiated when needed.
-
-        loadedEnemyHandle = handle;
-        runRuntimeData.LoadedEnemyPrefab = handle.Result;
+        // The loaded prefab can now be Instantiated when needed
+        AppSOHolder.Instance.RunRuntimeData.LoadedEnemyPrefab = enemyPrefab;
 
         // Initialize and warmup the enemy pool
         await EnemyPooler.Instance.InitializeAsync();
     }
 
-    private async UniTask loadScorePopup()
+    private async UniTask loadScorePopupAsync()
     {
-        var runRuntimeData = AppSOHolder.Instance.RunRuntimeData;
+        var scorePopupPrefab = await AppSOHolder.Instance.RunConfig.ScorePopupReference.LoadComponentAsync<ScorePopup>();
 
-        // Do not reload if already loaded. This should not happen
-        if (null != runRuntimeData.LoadedScorePopupPrefab) return;
+        // Every enemy hit gets a popup from the pool, so fail the scene load
+        if (null == scorePopupPrefab) throw new InvalidOperationException("[GameplayResourceLoader] Error loading ScorePopup prefab");
 
-        var scorePopupReference = AppSOHolder.Instance.RunConfig.ScorePopupReference;
-        var handle = scorePopupReference.LoadAssetAsync();
-        await handle.Task.AsUniTask();
-
-        if (handle.Status != AsyncOperationStatus.Succeeded)
-        {
-            Debug.LogError("[GameplayResourceLoader] Error loading ScorePopup prefab");
-            return;
-        }
-
-        // Loaded successfully. Save the handle and the loaded prefab.
-        // The loaded prefab can now be Instantiated when needed.
-
-        loadedScorePopupHandle = handle;
-        runRuntimeData.LoadedScorePopupPrefab = handle.Result;
+        // The loaded prefab can now be Instantiated when needed
+        AppSOHolder.Instance.RunRuntimeData.LoadedScorePopupPrefab = scorePopupPrefab;
 
         // Initialize and warmup the pool
         await ScorePopupPooler.Instance.InitializeAsync();
     }
 
-    public override UniTask Unload()
+    public override UniTask UnloadAsync()
     {
-        //AppSOHolder.Instance.RunConfig.EnemyPrefabReference.ReleaseAsset(); // does not work
-        AppSOHolder.Instance.RunConfig.EnemyPrefabReference.ReleaseInstance(loadedEnemyHandle); // works
-        AppSOHolder.Instance.RunRuntimeData.LoadedEnemyPrefab = null;
+        var runConfig = AppSOHolder.Instance.RunConfig;
+        var runRuntimeData = AppSOHolder.Instance.RunRuntimeData;
 
-        AppSOHolder.Instance.RunConfig.ScorePopupReference.ReleaseInstance(loadedScorePopupHandle);
-        AppSOHolder.Instance.RunRuntimeData.LoadedScorePopupPrefab = null;
+        // Clear them first, or in a build they hold destroyed prefabs once their bundles unload
+        runRuntimeData.LoadedEnemyPrefab = null;
+        runRuntimeData.LoadedScorePopupPrefab = null;
+
+        // Releases a failed load too, so the reference can load again. Invalid if it never loaded
+        if (runConfig.EnemyPrefabReference.IsValid()) runConfig.EnemyPrefabReference.ReleaseAsset();
+        if (runConfig.ScorePopupReference.IsValid()) runConfig.ScorePopupReference.ReleaseAsset();
 
         return UniTask.CompletedTask;
     }
