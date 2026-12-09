@@ -8,7 +8,7 @@ Bukhumwe is a super-short fast-paced click fest game where you try to score as h
 
 This project is an example implementation of the Salo Unity framework. In practice, the framework is not recommended for a small project like this and some of the framework feature usages may seem overkill, but they are meant as showcases.
 
-Bukhumwe uses Salo v0.3.0, on Unity 6000.6.7f1.
+Bukhumwe v2.1.0 uses Salo v0.3.0, on Unity 6000.6.7f1.
 
 ([Link to the Salo manual](https://www.notion.so/Salo-Manual-1d15eb3be3278058876cd7eb3bf055b4))
 ([Link to the Salo Github repository](https://github.com/Salo-Unity-Framework/Salo))
