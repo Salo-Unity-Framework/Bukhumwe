@@ -25,11 +25,11 @@ public class RunSfxManager : MonoBehaviour
         SfxPlayer.Instance.PlayOneShot(runConfig.EnemyHitClip);
     }
 
-    private void handleHealthUpdated(int _, int __)
+    private void handleHealthUpdated(int healthDelta, int _)
     {
-        // This may also trigger on Start when setting health to max.
-        // So process this during Play state only.
-        if (AppSOHolder.Instance.RunRuntimeData.CurrentRunState != RunState.Play) return;
+        // Only a hit lowers health. Setting the starting health
+        // raises this too, with a positive delta
+        if (healthDelta >= 0) return;
 
         SfxPlayer.Instance.PlayOneShot(runConfig.PlayerHitClip); // Play SFX
     }

@@ -54,7 +54,8 @@ public class TitleEnemyHandler : MonoBehaviour
         // Instantiate the loaded enemy and animate it in
         instantiatedEnemy = Instantiate(loadedEnemyPrefab);
         instantiatedEnemy.transform.DOScale(1, 1f)
-            .From(0).SetEase(Ease.InCubic);
+            .From(0).SetEase(Ease.InCubic)
+            .SetLink(instantiatedEnemy.gameObject);
 
         shouldCheckPlayerInput = true;
     }
@@ -81,8 +82,6 @@ public class TitleEnemyHandler : MonoBehaviour
         // Since there is only one enemy on the title scene, assume it was the one hit
         instantiatedEnemy.ProcessHit();
 
-        // Easy static call without needing an AudioSource since this is a one time call. Note that
-        // this creates and destroys an object - it should not be used for frequent calls.
-        AudioSource.PlayClipAtPoint(runConfig.EnemyHitClip, mainCamera.transform.position);
+        SfxPlayer.Instance.PlayOneShot(runConfig.EnemyHitClip);
     }
 }

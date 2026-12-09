@@ -1,4 +1,5 @@
 using Cysharp.Threading.Tasks;
+using System.Threading;
 using UnityEngine;
 
 /// <summary>
@@ -9,7 +10,7 @@ public class Enemy : MonoBehaviour
     [Header("References")]
 
     // Use Rigidbody for proper collisions and triggers
-    [SerializeField] private new Rigidbody2D rigidbody;
+    [SerializeField] private Rigidbody2D rigidbody;
 
     [SerializeField] private Collider2D hitCollider;
     public Collider2D HitCollider => hitCollider;
@@ -17,17 +18,25 @@ public class Enemy : MonoBehaviour
     [SerializeField] private Transform visuals;
     [SerializeField] private GameObject aliveVisuals;
     [SerializeField] private GameObject deathVisuals;
+    [SerializeField] private Animator deathAnimator;
 
-    [Header("Runtime data")]
+    // Set by Launch
+    private float speed;
+    public float Speed => speed;
 
-    // Should be set on spawn by EnemySpawner
-    public float Speed;
-    public Vector3 NormalizedDirection;
+    private Vector3 normalizedDirection;
 
-    private void Start()
+    // Going back to the pool disables an enemy without destroying it,
+    // so its waits take this instead of destroyCancellationToken.
+    // We want to cancel on OnDisable instead of OnDestroy.
+    private CancellationTokenSource disableSource;
+
+    private void OnEnable() => disableSource = new CancellationTokenSource();
+
+    private void OnDisable()
     {
-        // Rotate visuals so flames face along the direction of travel
-        visuals.up = -NormalizedDirection;
+        disableSource.Cancel();
+        disableSource.Dispose();
     }
 
     private void FixedUpdate()
@@ -35,9 +44,21 @@ public class Enemy : MonoBehaviour
         move();
     }
 
-    public void Reset()
+    /// <summary>
+    /// Sets up an enemy taken from the pool, then activates it so
+    /// that nothing on it starts from where it was last used.
+    /// </summary>
+    public void Launch(Vector3 position, float speed, Vector3 normalizedDirection)
     {
+        transform.position = position;
+        this.speed = speed;
+        this.normalizedDirection = normalizedDirection;
+
+        // Rotate visuals so flames face along the direction of travel
+        visuals.up = -normalizedDirection;
         toggleVisualsAndCollider(isAlive: true);
+
+        gameObject.SetActive(true);
     }
 
     private void move()
@@ -45,7 +66,7 @@ public class Enemy : MonoBehaviour
         // Move in Play state only
         if (AppSOHolder.Instance.RunRuntimeData.CurrentRunState != RunState.Play) return;
 
-        var newPosition = transform.position + Time.deltaTime * Speed * NormalizedDirection;
+        var newPosition = transform.position + Time.deltaTime * speed * normalizedDirection;
         rigidbody.MovePosition(newPosition);
     }
 
@@ -53,7 +74,7 @@ public class Enemy : MonoBehaviour
     public virtual void ProcessHit()
     {
         RunEvents.EnemyHit(this);
-        destroy().Forget();
+        destroyAsync().Forget();
     }
 
     private void OnTriggerEnter2D(Collider2D collision)
@@ -64,7 +85,7 @@ public class Enemy : MonoBehaviour
         // The enemy has hit the player base. PlayerBase
         // will process its own trigger event.
 
-        destroy().Forget();
+        destroyAsync().Forget();
     }
 
     private void toggleVisualsAndCollider(bool isAlive)
@@ -74,12 +95,15 @@ public class Enemy : MonoBehaviour
         deathVisuals.SetActive(!isAlive);
     }
 
-    private async UniTaskVoid destroy()
+    private async UniTaskVoid destroyAsync()
     {
-        toggleVisualsAndCollider(isAlive: false); // wil enable and start explosion animation
+        toggleVisualsAndCollider(isAlive: false); // will enable and start explosion animation
 
-        // HACK: Hard code the wait time. This should be the explosion animation time
-        await UniTask.Delay(420);
+        // Activating deathVisuals restarts the explosion, even when reused.
+        // Its one state doesn't loop, so it has ended at normalizedTime 1
+        await UniTask.WaitUntil(deathAnimator,
+            static animator => animator.GetCurrentAnimatorStateInfo(0).normalizedTime >= 1f,
+            cancellationToken: disableSource.Token);
 
         deathVisuals.SetActive(false);
 

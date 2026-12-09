@@ -11,12 +11,6 @@ public class EnemyPooler : StaticInstanceOf<EnemyPooler>
 {
     private ObjectPool<Enemy> pool;
 
-    // During warmup, object instantiation will be moved to the next frame
-    // if the last instantiations took too long. This ensures framerate
-    // remains smooth without prolonging loading.
-    private float currentBatchStartTime;
-    private const float BATCH_SECONDS = 0.040f; // 40ms batches for 25fps minimum
-
     private const int DEFAULT_CAPACITY = 10;
 
     public Enemy Get() => pool.Get();
@@ -28,10 +22,9 @@ public class EnemyPooler : StaticInstanceOf<EnemyPooler>
         var prefab = AppSOHolder.Instance.RunRuntimeData.LoadedEnemyPrefab;
 
         pool = new ObjectPool<Enemy>(
-            createFunc: () => Instantiate(prefab),
-            actionOnGet: getEnemy,
+            createFunc: () => createEnemy(prefab),
             actionOnRelease: releaseEnemy,
-            actionOnDestroy: e => Destroy(e),
+            actionOnDestroy: e => Destroy(e.gameObject),
             collectionCheck: Application.isEditor, // Safety check during development
             defaultCapacity: DEFAULT_CAPACITY, // 10
             maxSize: 25
@@ -40,10 +33,13 @@ public class EnemyPooler : StaticInstanceOf<EnemyPooler>
         await warmUpAsync();
     }
 
-    private void getEnemy(Enemy enemy)
+    // Enemies wait inactive in the pool. Enemy.Launch activates
+    // each one once it's been placed where it spawns
+    private Enemy createEnemy(Enemy prefab)
     {
-        enemy.gameObject.SetActive(true);
-        enemy.Reset();
+        var enemy = Instantiate(prefab);
+        enemy.gameObject.SetActive(false);
+        return enemy;
     }
 
     private void releaseEnemy(Enemy enemy)
@@ -54,18 +50,13 @@ public class EnemyPooler : StaticInstanceOf<EnemyPooler>
     private async UniTask warmUpAsync()
     {
         var enemies = new Enemy[DEFAULT_CAPACITY];
-        currentBatchStartTime = Time.realtimeSinceStartup;
 
         for (int i = 0; i < DEFAULT_CAPACITY; i++)
         {
             enemies[i] = pool.Get();
 
-            // Continue instantiating in the next frame if the time threshold was crossed
-            if (Time.realtimeSinceStartup - currentBatchStartTime >= BATCH_SECONDS)
-            {
-                await UniTask.Yield();
-                currentBatchStartTime = Time.realtimeSinceStartup;
-            }
+            // Carries on in the next frame once this frame's loading budget is spent
+            await FrameLoadBudgeter.YieldIfSpentAsync();
         }
 
         for (int i = 0; i < DEFAULT_CAPACITY; i++)

@@ -9,7 +9,6 @@ public class EnemySpawner : MonoBehaviour
     [SerializeField] private RunConfigSO runConfig;
     [SerializeField] private RunRuntimeDataSO runRuntimeData;
 
-    private bool isPlaying = false; // will spawn while playing only
     private float lastSpawnTime;
 
     // Time after lastSpawnTime to spawn again. This will decrease as the run progresses
@@ -17,24 +16,17 @@ public class EnemySpawner : MonoBehaviour
 
     private void OnEnable()
     {
-        RunEvents.OnRunStateChanged += handleRunStateChanged;
         RunEvents.OnEnemyReleaseReady += handleEnemyReleaseReady;
     }
 
     private void OnDisable()
     {
-        RunEvents.OnRunStateChanged -= handleRunStateChanged;
         RunEvents.OnEnemyReleaseReady -= handleEnemyReleaseReady;
     }
 
     private void Update()
     {
         tryToSpawn();
-    }
-
-    private void handleRunStateChanged(RunState _, RunState newState)
-    {
-        isPlaying = (newState == RunState.Play); // Toggle spawn
     }
 
     private void handleEnemyReleaseReady(Enemy enemy)
@@ -44,7 +36,7 @@ public class EnemySpawner : MonoBehaviour
 
     private void tryToSpawn()
     {
-        if (!isPlaying) return; // Spawn only during Play state
+        if (runRuntimeData.CurrentRunState != RunState.Play) return; // Spawn only during Play state
         if ((Time.time - lastSpawnTime) < spawnIntervalSeconds) return; // too soon after last spawn
 
         spawn();
@@ -57,13 +49,13 @@ public class EnemySpawner : MonoBehaviour
     {
         var spawnPosition = getRandomSpawnPosition();
 
-        var enemy = EnemyPooler.Instance.Get(); // enemy.Reset() is called by the pooler
+        var speed = generateSpeed();
+        var normalizedDirection = generateNormalizedDirection(spawnPosition);
 
         // Note: Enemy will be Released on RunEvents.OnEnemyReleaseReady handler here
 
-        enemy.gameObject.transform.position = spawnPosition;
-        enemy.Speed = generateSpeed();
-        enemy.NormalizedDirection = generateNormalizedDirection(spawnPosition);
+        var enemy = EnemyPooler.Instance.Get();
+        enemy.Launch(spawnPosition, speed, normalizedDirection);
 
         RunEvents.EnemySpawned(enemy);
     }
@@ -125,12 +117,12 @@ public class EnemySpawner : MonoBehaviour
         }
         else
         {
-            // Afther the max difficulty time, keep increasing speed linearly
+            // After the max difficulty time, keep increasing speed linearly
             speed = difficultyProfile.SpeedAtStartSeconds
                 + timeFraction * (difficultyProfile.SpeedAtEndSeconds - difficultyProfile.SpeedAtStartSeconds);
         }
 
-        // Random around a value. Eg: interval of 2 with sigma factor of 0.3
+        // Random around a value. Eg: speed of 2 with sigma factor of 0.3
         var randomMultiplier = Random.Range(1 - difficultyProfile.SpeedSigma, 1 + difficultyProfile.SpeedSigma); // [0.7, 1.3]
         speed = speed * randomMultiplier; // [1.4, 2.6]
 

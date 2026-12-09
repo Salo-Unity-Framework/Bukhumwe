@@ -34,8 +34,8 @@ public class PlayerBase : MonoBehaviour
     private void Start()
     {
         // Set starting health
-        runRuntimeData.CurrentPlayerHealth = runConfig.StartintPlayerHealth;
-        RunEvents.HealthUpdated(runConfig.StartintPlayerHealth, runRuntimeData.CurrentPlayerHealth);
+        runRuntimeData.CurrentPlayerHealth = runConfig.StartingPlayerHealth;
+        RunEvents.HealthUpdated(runConfig.StartingPlayerHealth, runRuntimeData.CurrentPlayerHealth);
     }
 
     private void OnTriggerEnter2D(Collider2D collision)
@@ -47,9 +47,10 @@ public class PlayerBase : MonoBehaviour
 
         // Decrease health and trigger event
         runRuntimeData.CurrentPlayerHealth -= runConfig.EnemyDamage;
-        RunEvents.HealthUpdated(runConfig.EnemyDamage, runRuntimeData.CurrentPlayerHealth);
+        RunEvents.HealthUpdated(-runConfig.EnemyDamage, runRuntimeData.CurrentPlayerHealth);
 
-        visuals.DOShakePosition(HIT_SHAKE_SECONDS, HIT_SHAKE_STRENGTH, 200, 180);
+        visuals.DOShakePosition(HIT_SHAKE_SECONDS, HIT_SHAKE_STRENGTH, 200, 180)
+            .SetLink(gameObject);
     }
 
     private void handleRunStateChanged(RunState _, RunState newState)
@@ -60,7 +61,8 @@ public class PlayerBase : MonoBehaviour
 
                 // Ascend into view on Intro
                 visuals.DOLocalMoveY(0, ANIMATION_SECONDS)
-                    .From(-1f).SetEase(Ease.OutCubic);
+                    .From(-1f).SetEase(Ease.OutCubic)
+                    .SetLink(gameObject);
 
                 break;
 
@@ -69,7 +71,8 @@ public class PlayerBase : MonoBehaviour
                 // Descend out of view on game over after the delay
                 visuals.DOLocalMoveY(-1f, ANIMATION_SECONDS)
                     .SetEase(Ease.Linear)
-                    .SetDelay(runConfig.GameOverPauseMilliseconds / 1000f);
+                    .SetDelay(runConfig.GameOverPauseMilliseconds / 1000f)
+                    .SetLink(gameObject);
 
                 break;
         }

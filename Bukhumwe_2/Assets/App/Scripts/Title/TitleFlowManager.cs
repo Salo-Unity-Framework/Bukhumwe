@@ -25,9 +25,13 @@ public class TitleFlowManager : MonoBehaviour
         BukhumweController.Instance.ShowTitle();
     }
 
-    private async void handleEnemyHit(Enemy _)
+    // The title scene has a single enemy that can be hit to start gameplay
+    private void handleEnemyHit(Enemy _) => startGameAsync().Forget();
+
+    private async UniTaskVoid startGameAsync()
     {
-        // The title scene has a single enemy that can be hit to start gameplay
+        // Taken before the first await: reading it once this is destroyed throws
+        var cancellationToken = destroyCancellationToken;
 
         var appFlowConfig = AppSOHolder.Instance.AppFlowConfig;
 
@@ -35,7 +39,7 @@ public class TitleFlowManager : MonoBehaviour
         await BukhumweController.Instance.PlayGameStartAsync();
 
         // Load the gameplayScene a little after the start effects completes
-        await UniTask.Delay(250);
+        await UniTask.Delay(250, cancellationToken: cancellationToken);
         SceneLoadEvents.MajorSceneLoadRequested(appFlowConfig.GameplayScene);
     }
 }

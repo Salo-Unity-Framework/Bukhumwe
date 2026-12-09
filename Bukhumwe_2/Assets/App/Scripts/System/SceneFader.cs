@@ -1,5 +1,4 @@
 using Cysharp.Threading.Tasks;
-using DG.Tweening;
 using Salo.Infrastructure;
 using UnityEngine;
 using UnityEngine.UI;
@@ -8,11 +7,27 @@ using UnityEngine.UI;
 // handles scene fade throughout the game
 public class SceneFader : SceneFaderBase
 {
-    [SerializeField] private Image faderImage;
+    // Caps each frame's step, so the long frame after a scene
+    // activates doesn't skip most of the fade in one go
+    private const float MAX_STEP_SECONDS = 0.05f;
+
+    [Header("References")]
+    [SerializeField] private Canvas canvasUI;
+    [SerializeField] private Image faderImageUI;
+
+    // Lets a newer fade take over from one that's still running
+    private int currentFadeId;
+
+    private void Awake()
+    {
+        // Start covered, so startup shows a clean screen. The first OnSceneReady uncovers it
+        canvasUI.enabled = true;
+        setAlpha(1f);
+    }
 
     protected override void OnEnable()
     {
-        base.OnEnable();
+        base.OnEnable(); // registers this as the scene fader
         SceneLoadEvents.OnSceneReady += handleSceneReady;
     }
 
@@ -22,18 +37,40 @@ public class SceneFader : SceneFaderBase
         SceneLoadEvents.OnSceneReady -= handleSceneReady;
     }
 
-    public async override UniTask FadeOut()
+    public override UniTask FadeOutAsync()
+        => fadeToAsync(1f, AppSOHolder.Instance.AppFlowConfig.SceneFadeOutSeconds);
+
+    private void handleSceneReady()
+        => fadeToAsync(0f, AppSOHolder.Instance.AppFlowConfig.SceneFadeInSeconds).Forget();
+
+    private async UniTask fadeToAsync(float targetAlpha, float durationSeconds)
     {
-        // NOTE: Scripting define symbol UNITASK_DOTWEEN_SUPPORT
-        // is required for tweens to be UniTask awaitable.
-        await faderImage.DOFade(1f, AppSOHolder.Instance.AppFlowConfig.SceneFadeOutSeconds)
-            .SetEase(Ease.Linear);
+        int fadeId = ++currentFadeId;
+
+        canvasUI.enabled = true;
+
+        // Moves at a constant speed from the current alpha, so fading to the alpha
+        // it already has ends at once. Unscaled time keeps it going while paused
+        while (!Mathf.Approximately(faderImageUI.color.a, targetAlpha))
+        {
+            await UniTask.Yield(PlayerLoopTiming.Update, destroyCancellationToken);
+            if (fadeId != currentFadeId) return; // a newer fade took over
+
+            var stepSeconds = Mathf.Min(Time.unscaledDeltaTime, MAX_STEP_SECONDS);
+            var step = durationSeconds > 0f ? stepSeconds / durationSeconds : 1f;
+            setAlpha(Mathf.MoveTowards(faderImageUI.color.a, targetAlpha, step));
+        }
+
+        setAlpha(targetAlpha);
+
+        // Off once clear, so it costs nothing
+        canvasUI.enabled = targetAlpha > 0f;
     }
 
-    // Implement a fade in to occur when the scene is ready
-    private void handleSceneReady()
+    private void setAlpha(float alpha)
     {
-        faderImage.DOFade(0f, AppSOHolder.Instance.AppFlowConfig.SceneFadeInSeconds)
-            .SetEase(Ease.Linear);
+        var color = faderImageUI.color;
+        color.a = alpha;
+        faderImageUI.color = color;
     }
 }

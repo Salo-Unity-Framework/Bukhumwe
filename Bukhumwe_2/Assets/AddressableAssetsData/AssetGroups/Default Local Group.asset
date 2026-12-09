@@ -41,12 +41,12 @@ MonoBehaviour:
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 5b6a5690fc9402341ab4381b128595f6
-    m_Address: Assets/Salo/Infrastructure/Scenes/BootstrapScene.unity
+    m_Address: Assets/App/Salo/Infrastructure/Scenes/BootstrapScene.unity
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: e0477a5501c44d845805354e458b9389
-    m_Address: Assets/Salo/Data
+    m_Address: Assets/App/Salo/Infrastructure/Data
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
