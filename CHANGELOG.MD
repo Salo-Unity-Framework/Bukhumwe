@@ -4,6 +4,19 @@ Notable changes to Bukhumwe, newest first. The format is based on [Keep a Change
 
 ---
 
+## 2.2.0 - 2026-12-18
+
+Moves Bukhumwe to Unity 6000.7.0f1 and Salo v0.4.0.
+
+### Changed
+- Upgraded from Unity 6000.6.7f1 to 6000.7.0f1, and from Salo v0.3.0 to v0.4.0. The Salo package is pinned to its `v0.4.0` tag. Unity 6000.7 brings Addressables 4.2.0, which Salo v0.4.0 needs.
+- Saved all assets in Unity 6000.7's format.
+
+### Fixed
+- Unity 6000.7 warned on every compile that the Addressables ComponentReference sample's `ComponentReference<T>` lacks `[Serializable]`. The imported sample now has it.
+
+---
+
 ## 2.1.0 - 2026-12-09
 
 Moves Bukhumwe to Unity 6000.6.7f1 and Salo v0.3.0, and fixes the bugs found along the way.
