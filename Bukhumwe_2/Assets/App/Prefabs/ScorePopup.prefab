@@ -25,6 +25,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7444947640154860462}
+  serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
@@ -107,7 +108,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_text: +18
-  m_isRightToLeft: 0
+  m_TextDirection: 0
   m_fontAsset: {fileID: 11400000, guid: 4e4926c7a9f0c3944aa5c6f2b7bf7641, type: 2}
   m_sharedMaterial: {fileID: -8015294151958011092, guid: 4e4926c7a9f0c3944aa5c6f2b7bf7641, type: 2}
   m_fontSharedMaterials: []
@@ -161,6 +162,7 @@ MonoBehaviour:
   checkPaddingRequired: 0
   m_isRichText: 0
   m_EmojiFallbackSupport: 1
+  m_EnableAdvancedText: 0
   m_parseCtrlCharacters: 1
   m_isOrthographic: 0
   m_isCullingEnabled: 0

@@ -20,39 +20,49 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 071574dded3b9404298c721439d8dcd0
     m_Address: Assets/App/Textures
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 0c51b3005066a38418b5ca2c0ef75395
     m_Address: Assets/App/Scenes
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 4e4926c7a9f0c3944aa5c6f2b7bf7641
     m_Address: Assets/App/Fonts/ThaleahFat SDF.asset
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 562da7ef5c53570488838e05361b9a7c
     m_Address: Assets/App/Prefabs
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: 5b6a5690fc9402341ab4381b128595f6
     m_Address: Assets/App/Salo/Infrastructure/Scenes/BootstrapScene.unity
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   - m_GUID: e0477a5501c44d845805354e458b9389
     m_Address: Assets/App/Salo/Infrastructure/Data
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+    m_FolderGuid: 
   m_ReadOnly: 0
   m_Settings: {fileID: 11400000, guid: 3dc5688f1bb08ff40b8869e48d3a68bb, type: 2}
   m_SchemaSet:
     m_Schemas:
     - {fileID: 11400000, guid: 330f33de7d91936468a70b8aa2db2923, type: 2}
     - {fileID: 11400000, guid: 0547724a39e08db4d87817bed82edccc, type: 2}
+    m_SchemaDisplayOrder: []
+  m_IncludeInBuild: 1
+  m_IncludeInBuildMigrated: 1
